@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Upside Down Message</title>
+
+<style>
+
+body{
+margin:0;
+background:url("https://i.imgur.com/9QZ7Z7Y.jpg");
+background-size:cover;
+font-family:Courier New;
+text-align:center;
+}
+
+.wall{
+padding-top:120px;
+width:900px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(8,1fr);
+grid-row-gap:60px;
+}
+
+.tile{
+position:relative;
+font-size:40px;
+font-weight:bold;
+color:black;
+}
+
+.bulb{
+width:16px;
+height:16px;
+border-radius:50%;
+background:#222;
+position:absolute;
+top:-35px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.on{
+background:yellow;
+box-shadow:
+0 0 10px yellow,
+0 0 20px yellow,
+0 0 30px yellow;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wall" id="wall"></div>
+
+<audio id="sound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-electricity-buzz-910.mp3">
+</audio>
+
+<script>
+
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const wall=document.getElementById("wall");
+
+alphabet.split("").forEach(l=>{
+
+let div=document.createElement("div");
+div.className="tile";
+
+div.innerHTML=
+`
+<div class="bulb" id="bulb-${l}"></div>
+${l}
+`;
+
+wall.appendChild(div);
+
+});
+
+const message="HAPPY BIRTHDAY DUSHYANT".split("");
+let i=0;
+
+function flicker(){
+
+document.querySelectorAll(".bulb").forEach(b=>{
+if(Math.random()<0.05){
+b.style.background="white";
+setTimeout(()=>b.style.background="#222",100);
+}
+});
+
+}
+
+setInterval(flicker,150);
+
+function spell(){
+
+if(i>=message.length) return;
+
+let c=message[i];
+
+if(c!==" "){
+
+let bulb=document.getElementById("bulb-"+c);
+
+bulb.classList.add("on");
+
+let sound=document.getElementById("sound");
+sound.currentTime=0;
+sound.play();
+
+}
+
+i++;
+
+setTimeout(spell,800);
+
+}
+
+setTimeout(spell,3000);
+
+</script>
+
+</body>
+</html>
